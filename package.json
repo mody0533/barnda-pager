@@ -1,0 +1,10 @@
+{
+  "name": "baranda-pager",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Barnda digital pager: landing page + working demo (staff board, customer page, Netlify Blobs API)",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ستيكر الكاونتر | البيجر الرقمي من برندة</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/base.css">
+<style>
+  :root { --brand: #f0c568; --on-brand: #311912; }
+  body { background: var(--sand); }
+  .tools { width: min(560px, 100% - 2rem); margin: 1.2rem auto; display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .tools p { margin: 0; color: var(--coffee); font-size: .92rem; flex: 1 1 260px; }
+
+  /* The sticker: A6 (105 × 148 mm) when printed. */
+  .sticker { width: 105mm; min-height: 148mm; margin: 0 auto 2rem; background: #fff; border-radius: 8mm; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px var(--border); }
+  .s-head { background: var(--brand); color: var(--on-brand); text-align: center; padding: 6mm 5mm 5mm; }
+  .s-logo { width: 16mm; height: 16mm; border-radius: 50%; margin: 0 auto 2mm; background: #fff; color: var(--espresso); display: grid; place-items: center; font-weight: 700; font-size: 7mm; overflow: hidden; }
+  .s-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .s-name { font-weight: 700; font-size: 4.2mm; }
+  .s-title { font-weight: 700; font-size: 7.4mm; line-height: 1.25; margin-top: 2mm; }
+  .s-body { flex: 1; padding: 5mm 6mm 4mm; text-align: center; display: flex; flex-direction: column; gap: 4mm; color: var(--espresso); }
+  .s-qr { width: 52mm; margin: 0 auto; }
+  .s-qr svg { width: 100%; height: auto; display: block; }
+  .s-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2mm; text-align: start; font-size: 3.8mm; }
+  .s-steps li { display: flex; align-items: center; gap: 2.5mm; }
+  .s-steps b { flex: none; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--espresso); color: var(--soft-gold); display: grid; place-items: center; font-size: 3.4mm; }
+  .s-foot { font-size: 2.8mm; color: var(--muted); text-align: center; padding-bottom: 4mm; }
+
+  @media print {
+    @page { size: A6; margin: 0; }
+    body { background: #fff; }
+    .tools { display: none; }
+    .sticker { margin: 0; box-shadow: none; border-radius: 0; width: 105mm; height: 148mm; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="tools">
+  <p>اطبعه A6 والزقه على الكاونتر أو الطاولات. نفس الباركود لكل الطلبات، ما يتغيّر. نفس الرابط ينكتب على ستيكر NFC لو تبون العميل يقرّب جواله بدل المسح.</p>
+  <button class="btn btn-dark btn-sm" onclick="print()">🖨 اطبع الستيكر</button>
+</div>
+
+<div class="sticker">
+  <div class="s-head">
+    <div class="s-logo" id="logo">☕</div>
+    <div class="s-name" id="name">...</div>
+    <div class="s-title">حوّل جوالك لبيجر</div>
+  </div>
+  <div class="s-body">
+    <div class="s-qr" id="qr" role="img" aria-label="باركود البيجر"></div>
+    <ol class="s-steps">
+      <li><b>1</b>امسح الباركود بكاميرا الجوال</li>
+      <li><b>2</b>اكتب رقم الطلب اللي على فاتورتك</li>
+      <li><b>3</b>جوالك يرن أول ما يجهز طلبك</li>
+    </ol>
+  </div>
+  <div class="s-foot">بدون تطبيق · البيجر الرقمي من برندة</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="/assets/pager.js"></script>
+<script>
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  const url = location.origin + "/demo/order.html";
+  if (window.qrcode) {
+    const qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    $("qr").innerHTML = qr.createSvgTag(6, 0);
+  } else {
+    $("qr").textContent = url;
+  }
+  let s = {};
+  try { s = (await BP.fetchSettings()) || {}; } catch {}
+  const name = s.name || "الكافيه";
+  $("name").textContent = name;
+  if (s.color) {
+    document.documentElement.style.setProperty("--brand", s.color);
+    document.documentElement.style.setProperty("--on-brand", BP.textOn(s.color));
+  }
+  if (s.logo && s.logo.startsWith("data:image/")) $("logo").innerHTML = `<img src="${s.logo}" alt="">`;
+  else $("logo").textContent = name.replace(/^(كافيه|مقهى|مطعم)\s+/, "").trim().charAt(0) || "☕";
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الكاشير | البيجر الرقمي من برندة</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/base.css">
+<style>
+  body { background: var(--sand); }
+  .bar { background: var(--espresso); color: var(--cream); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; flex-wrap: wrap; }
+  .bar b { font-size: 1.1rem; }
+  .bar b span { color: var(--soft-gold); }
+  .bar-side { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+  .badge { font-size: .82rem; padding: .3rem .8rem; border-radius: 100px; background: var(--coffee); color: var(--soft-gold); font-weight: 500; }
+  .bar a { color: var(--border); font-size: .9rem; }
+
+  main { padding: 1.5rem 0 3rem; }
+  .head-row { display: flex; gap: 1rem; align-items: stretch; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  .new-btn { font-size: 1.2rem; padding: .9rem 1.6rem; border-radius: 16px; white-space: nowrap; }
+  .new-box { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: .8rem 1rem; display: grid; gap: .45rem; }
+  .new-box label { font-weight: 700; font-size: .95rem; }
+  .new-box label span, .new-box small { color: var(--muted); font-weight: 400; font-size: .82rem; }
+  .new-box small a { color: var(--brown); font-weight: 700; }
+  .new-row { display: flex; gap: .5rem; }
+  .new-row input { font: inherit; font-size: 1.4rem; font-weight: 700; width: 9.5rem; padding: .5rem .8rem; border-radius: 14px; border: 2px solid var(--border); background: var(--cream); color: var(--espresso); text-align: center; direction: ltr; }
+  .new-row input:focus { outline: none; border-color: var(--gold); }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: .8rem; flex: 1; }
+  .stat { background: #fff; border-radius: 18px; padding: .8rem 1rem; border: 1px solid var(--border); }
+  .stat small { color: var(--muted); display: block; font-size: .82rem; }
+  .stat b { font-size: 1.5rem; }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } .new-box { width: 100%; } .new-row input { flex: 1; width: auto; min-width: 0; } }
+
+  .settings { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: .9rem 1.2rem; margin-bottom: 1.2rem; }
+  .settings summary { cursor: pointer; font-weight: 700; }
+  .settings-grid { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 1rem; margin-top: 1rem; align-items: end; }
+  .settings label { display: grid; gap: .3rem; font-size: .9rem; font-weight: 500; }
+  .settings input, .settings select { font: inherit; padding: .6rem .8rem; border-radius: 12px; border: 1px solid var(--border); background: var(--cream); color: var(--espresso); }
+  .inline { display: flex; gap: .5rem; }
+  .inline > :first-child { flex: 1; min-width: 0; }
+  .brand-preview { display: flex; align-items: center; gap: .8rem; border-radius: 16px; padding: .5rem .9rem; min-height: 64px; }
+  .bp-logo { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 1.2rem; overflow: hidden; flex: none; background: var(--cream); }
+  .bp-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .brand-preview small { display: block; font-size: .8rem; opacity: .8; }
+  @media (max-width: 760px) { .settings-grid { grid-template-columns: 1fr; } }
+
+  .board { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  @media (max-width: 760px) { .board { grid-template-columns: 1fr; } }
+  .col h2 { font-size: 1.1rem; margin: 0 0 .7rem; display: flex; align-items: center; gap: .5rem; }
+  .col h2 .count { background: var(--espresso); color: var(--soft-gold); border-radius: 100px; padding: 0 .6rem; font-size: .85rem; }
+  .list { display: grid; gap: .7rem; }
+  .empty { border: 2px dashed var(--border); border-radius: 18px; padding: 1.5rem; text-align: center; color: var(--muted); }
+  .card { background: #fff; border-radius: 18px; padding: 1rem 1.1rem; display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; border: 1px solid var(--border); animation: pop .25s ease; }
+  .card.still { animation: none; }
+  .card.ready { background: var(--soft-gold); border-color: var(--gold); }
+  .num { font-size: 2rem; font-weight: 700; min-width: 3.2rem; text-align: center; line-height: 1; }
+  .meta small { color: var(--muted); display: block; font-size: .85rem; }
+  .card.ready .meta small { color: var(--coffee); }
+  .actions { display: flex; gap: .4rem; flex-wrap: wrap; justify-content: flex-end; }
+  .link-btn { background: none; border: 0; color: var(--muted); text-decoration: underline; font-size: .85rem; padding: .3rem; }
+  @keyframes pop { from { transform: scale(.96); opacity: 0; } }
+
+  .history { margin-top: 1.5rem; }
+  .history table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 18px; overflow: hidden; font-size: .92rem; }
+  .history th, .history td { padding: .6rem .9rem; text-align: start; border-bottom: 1px solid var(--sand); }
+  .history th { background: var(--cream); color: var(--muted); font-weight: 500; }
+  .tag { padding: .1rem .6rem; border-radius: 100px; font-size: .8rem; font-weight: 500; }
+  .tag.collected { background: #dcefe3; color: var(--ok); }
+  .tag.cancelled { background: #f6ddd8; color: var(--danger); }
+
+  .hint { margin-top: 1.5rem; background: var(--cream); border: 1px solid var(--border); border-radius: 18px; padding: 1rem 1.2rem; font-size: .92rem; color: var(--coffee); }
+
+  /* QR dialog */
+  dialog { border: 0; border-radius: 28px; padding: 0; width: min(420px, 92vw); color: var(--espresso); }
+  dialog::backdrop { background: rgb(49 25 18 / .65); }
+  .qr-box { padding: 1.8rem; text-align: center; }
+  .qr-box small { color: var(--muted); }
+  .qr-num { font-size: 3.4rem; font-weight: 700; line-height: 1.1; }
+  .qr { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: .8rem; margin: 1rem auto; width: 260px; }
+  .qr svg { width: 100%; height: auto; display: block; }
+  .qr-how { margin: .6rem 0 .8rem; font-size: 1.05rem; }
+  .qr-more { margin-bottom: 1rem; font-size: .9rem; color: var(--muted); }
+  .qr-more summary { cursor: pointer; }
+  .qr-actions { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <b>برندة <span>· البيجر الرقمي</span> · لوحة الكاشير</b>
+    <div class="bar-side">
+      <span class="badge" id="mode">...</span>
+      <a href="/demo/reports.html" style="color:var(--soft-gold);font-weight:700">📊 التقارير</a>
+      <a href="/">الصفحة التعريفية</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head-row">
+    <form class="new-box" id="newForm">
+      <label for="invNum">رقم الفاتورة <span>(اختياري، من نظام الكاشير)</span></label>
+      <div class="new-row">
+        <input id="invNum" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="مثلاً 1045">
+        <button class="btn btn-dark new-btn" id="newOrder" type="submit">+ طلب جديد</button>
+      </div>
+      <small>فاضي = رقم تلقائي. العميل يمسح <a href="/demo/sticker.html" target="_blank">ستيكر الكاونتر</a> ويكتب نفس الرقم.</small>
+    </form>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><small>طلبات اليوم</small><b id="sToday">0</b></div>
+      <div class="stat"><small>قيد التحضير</small><b id="sPrep">0</b></div>
+      <div class="stat"><small>بانتظار الاستلام</small><b id="sReady">0</b></div>
+      <div class="stat"><small>متوسط التحضير</small><b id="sAvg">–</b></div>
+    </div>
+  </div>
+
+  <details class="settings">
+    <summary>هوية الكافيه (الاسم، الشعار، اللون، النغمة، العبارة الصوتية)</summary>
+    <div class="settings-grid">
+      <label>اسم الكافيه<input id="setName" maxlength="40"></label>
+      <label>نغمة التنبيه
+        <span class="inline"><select id="setTone"></select><button class="btn btn-ghost btn-sm" id="testTone" type="button">اسمع</button></span>
+      </label>
+      <label>العبارة الصوتية
+        <span class="inline"><input id="setPhrase" maxlength="80"><button class="btn btn-ghost btn-sm" id="testPhrase" type="button">اسمع</button></span>
+      </label>
+      <label>لون الكافيه<input type="color" id="setColor" style="height:46px;padding:.25rem"></label>
+      <label>شعار الكافيه
+        <span class="inline"><input type="file" id="setLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml"><button class="btn btn-ghost btn-sm" id="clearLogo" type="button">إزالة</button></span>
+      </label>
+      <div class="brand-preview" aria-label="معاينة هوية الكافيه">
+        <span class="bp-logo" id="bpLogo"></span>
+        <span><b id="bpName"></b><small>كذا تطلع صفحة العميل</small></span>
+      </div>
+    </div>
+  </details>
+
+  <div class="board">
+    <div class="col">
+      <h2>قيد التحضير <span class="count" id="cPrep">0</span></h2>
+      <div class="list" id="prepList"></div>
+    </div>
+    <div class="col">
+      <h2>جاهز، بانتظار العميل <span class="count" id="cReady">0</span></h2>
+      <div class="list" id="readyList"></div>
+    </div>
+  </div>
+
+  <div class="history" id="historyWrap" hidden>
+    <h2 style="font-size:1.1rem">آخر الطلبات المنتهية</h2>
+    <table>
+      <thead><tr><th>الطلب</th><th>الحالة</th><th>وقت التحضير</th><th>الساعة</th></tr></thead>
+      <tbody id="historyBody"></tbody>
+    </table>
+  </div>
+
+  <div class="hint" id="hint"></div>
+  <p style="text-align:center"><button class="link-btn" id="reset">مسح كل الطلبات التجريبية</button></p>
+</main>
+
+<dialog id="qrDialog" aria-labelledby="qrTitle">
+  <div class="qr-box">
+    <small id="qrTitle">رقم الطلب</small>
+    <div class="qr-num" id="qrNum"></div>
+    <p class="qr-how">العميل يمسح <b>ستيكر الكاونتر</b> ويكتب الرقم <b id="qrNum2"></b></p>
+    <details class="qr-more">
+      <summary>أو باركود خاص بهذا الطلب (لو عندكم شاشة)</summary>
+      <div class="qr" id="qrImg" role="img" aria-label="باركود صفحة العميل"></div>
+    </details>
+    <div class="qr-actions">
+      <a class="btn btn-gold btn-sm" id="qrOpen" target="_blank" rel="noopener">افتح صفحة العميل</a>
+      <button class="btn btn-dark btn-sm" id="qrClose">تم</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="/assets/pager.js"></script>
+<script>
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  const mode = await BP.detectMode();
+  $("mode").textContent = mode === "cloud" ? "متصل · جرّب من أي جوال" : "وضع محلي · نفس الجهاز";
+  $("hint").innerHTML = mode === "cloud"
+    ? "<b>طريقة التجربة:</b> اكتب رقم فاتورة (مثلاً 1045) واضغط «طلب جديد». من جوالك امسح <a href='/demo/sticker.html' target='_blank'>ستيكر الكاونتر</a>، واكتب نفس الرقم. بعدين اضغط «جاهز» هنا، وبيرن جوالك."
+    : "<b>وضع محلي:</b> صفحة العميل تشتغل في تبويب ثاني على نفس الجهاز. بعد النشر على الإنترنت يشتغل الباركود من أي جوال.";
+
+  // Settings
+  let settings = BP.loadSettings();
+  for (const [key, t] of Object.entries(BP.TONES)) $("setTone").add(new Option(t.label, key));
+  $("setName").value = settings.name;
+  $("setTone").value = settings.tone;
+  $("setPhrase").value = settings.phrase;
+  $("setColor").value = settings.color;
+  let logo = settings.logo || "";
+  const drawPreview = () => {
+    const box = document.querySelector(".brand-preview");
+    box.style.background = $("setColor").value;
+    box.style.color = BP.textOn($("setColor").value);
+    const name = $("setName").value.trim() || "كافيه نخلة";
+    $("bpName").textContent = name;
+    $("bpLogo").innerHTML = logo ? `<img src="${logo}" alt="">` : BP.esc(name.replace(/^(كافيه|مقهى|مطعم)\s+/, "").charAt(0));
+  };
+  const saveSettings = () => {
+    settings = { name: $("setName").value.trim() || "كافيه نخلة", tone: $("setTone").value, phrase: $("setPhrase").value.trim(), color: $("setColor").value, logo };
+    try { BP.saveSettings(settings); } catch { alert("الشعار كبير، جرّب صورة أصغر."); }
+    BP.pushSettings(settings).catch(console.warn); // the counter-QR page shows this branding before any order exists
+    drawPreview();
+  };
+  ["setName", "setTone", "setPhrase", "setColor"].forEach((id) => $(id).addEventListener("change", saveSettings));
+  $("setColor").addEventListener("input", drawPreview);
+  $("setName").addEventListener("input", drawPreview);
+  $("setLogo").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try { logo = await BP.logoFromFile(file); saveSettings(); } catch { alert("ما قدرنا نقرأ الصورة."); }
+  });
+  $("clearLogo").onclick = () => { logo = ""; $("setLogo").value = ""; saveSettings(); };
+  drawPreview();
+  $("testTone").onclick = () => { BP.unlockAudio(); BP.playTone($("setTone").value); };
+  $("testPhrase").onclick = () => BP.speak($("setPhrase").value);
+
+  // QR dialog
+  const orderUrl = (t) => location.origin + "/demo/order.html?t=" + encodeURIComponent(t);
+  function showQr(order) {
+    $("qrNum").textContent = order.number;
+    $("qrNum2").textContent = order.number;
+    $("qrDialog").querySelector(".qr-more").open = false;
+    const url = orderUrl(order.t);
+    $("qrOpen").href = url;
+    if (window.qrcode) {
+      const qr = qrcode(0, "M");
+      qr.addData(url);
+      qr.make();
+      $("qrImg").innerHTML = qr.createSvgTag(6, 2);
+    } else {
+      $("qrImg").textContent = url;
+    }
+    $("qrDialog").showModal();
+  }
+  $("qrClose").onclick = () => $("qrDialog").close();
+
+  // Orders
+  let orders = [];
+  let busy = false;
+
+  $("newForm").onsubmit = async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    const inv = BP.cleanNumber($("invNum").value);
+    if (inv && orders.some((o) => String(o.number) === inv && (o.status === "preparing" || o.status === "ready"))) {
+      alert("فيه طلب مفتوح بنفس الرقم " + inv + ". خلّصه أو ألغِه أول.");
+      return;
+    }
+    busy = true;
+    $("newOrder").disabled = true;
+    try {
+      saveSettings();
+      const order = await BP.createOrder(settings, inv);
+      $("invNum").value = "";
+      await refresh();
+      showQr(order);
+    } catch (e) {
+      alert("ما قدرنا ننشئ الطلب، جرّب مرة ثانية.");
+    } finally {
+      busy = false;
+      $("newOrder").disabled = false;
+    }
+  };
+
+  async function act(t, status) {
+    await BP.setStatus(t, status);
+    await refresh();
+  }
+
+  // Cards are rebuilt on every refresh; only a card whose order/status is new gets the pop animation.
+  const seen = new Set();
+  function card(o) {
+    const el = document.createElement("div");
+    const key = o.t + ":" + o.status;
+    el.className = "card" + (o.status === "ready" ? " ready" : "") + (seen.has(key) ? " still" : "");
+    seen.add(key);
+    const isReady = o.status === "ready";
+    el.innerHTML = `
+      <div class="num">${o.number}</div>
+      <div class="meta"><b>${isReady ? "جاهز" : "قيد التحضير"}</b>
+        <small data-since="${isReady ? o.readyAt : o.createdAt}">${isReady ? "جاهز منذ " : "منذ "}${BP.since(isReady ? o.readyAt : o.createdAt)}</small></div>
+      <div class="actions"></div>`;
+    const actions = el.querySelector(".actions");
+    const btn = (label, cls, fn) => { const b = document.createElement("button"); b.className = "btn btn-sm " + cls; b.textContent = label; b.onclick = fn; actions.append(b); };
+    if (isReady) {
+      btn("تم الاستلام", "btn-dark", () => act(o.t, "collected"));
+      btn("نبّه مرة ثانية", "btn-ghost", () => act(o.t, "ready"));
+    } else {
+      btn("جاهز ✓", "btn-ok", () => act(o.t, "ready"));
+      btn("QR", "btn-ghost", () => showQr(o));
+      btn("إلغاء", "btn-ghost", () => { if (confirm("إلغاء الطلب " + o.number + "؟")) act(o.t, "cancelled"); });
+    }
+    return el;
+  }
+
+  function render() {
+    const prep = orders.filter((o) => o.status === "preparing");
+    const ready = orders.filter((o) => o.status === "ready");
+    const done = orders.filter((o) => o.status === "collected" || o.status === "cancelled");
+
+    const fill = (box, list, emptyText) => {
+      box.replaceChildren(...(list.length ? list.map(card) : [Object.assign(document.createElement("div"), { className: "empty", textContent: emptyText })]));
+    };
+    fill($("prepList"), [...prep].reverse(), "ما فيه طلبات قيد التحضير");
+    fill($("readyList"), ready, "لما تضغط «جاهز» يطلع الطلب هنا");
+
+    $("cPrep").textContent = prep.length;
+    $("cReady").textContent = ready.length;
+    $("sPrep").textContent = prep.length;
+    $("sReady").textContent = ready.length;
+    const startOfDay = new Date().setHours(0, 0, 0, 0);
+    $("sToday").textContent = orders.filter((o) => o.createdAt >= startOfDay).length;
+    const prepTimes = orders.filter((o) => o.readyAt).map((o) => o.readyAt - o.createdAt);
+    $("sAvg").textContent = prepTimes.length ? BP.duration(prepTimes.reduce((a, b) => a + b, 0) / prepTimes.length) : "–";
+
+    $("historyWrap").hidden = !done.length;
+    $("historyBody").innerHTML = done.slice(0, 10).map((o) => `
+      <tr><td><b>${o.number}</b></td>
+      <td><span class="tag ${o.status}">${o.status === "collected" ? "تم الاستلام" : "ملغي"}</span></td>
+      <td>${o.readyAt ? BP.duration(o.readyAt - o.createdAt) : "–"}</td>
+      <td>${new Date(o.collectedAt || o.cancelledAt || o.createdAt).toLocaleTimeString("ar-SA-u-nu-latn", { hour: "2-digit", minute: "2-digit" })}</td></tr>`).join("");
+  }
+
+  async function refresh() {
+    try {
+      orders = await BP.listOrders();
+      render();
+    } catch (e) {
+      console.warn(e);
+    }
+  }
+
+  $("reset").onclick = async () => {
+    if (!confirm("مسح كل الطلبات التجريبية؟")) return;
+    await BP.resetAll();
+    await refresh();
+  };
+
+  // Live elapsed timers
+  setInterval(() => {
+    document.querySelectorAll("[data-since]").forEach((el) => {
+      const prefix = el.textContent.startsWith("جاهز") ? "جاهز منذ " : "منذ ";
+      el.textContent = prefix + BP.since(Number(el.dataset.since));
+    });
+  }, 1000);
+
+  window.addEventListener("storage", refresh);
+  setInterval(refresh, 3000);
+  refresh();
+})();
+</script>
+</body>
+</html>

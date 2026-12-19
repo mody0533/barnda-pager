@@ -1,0 +1,60 @@
+/* Barnda digital pager — shared tokens (matches barndaksa.com palette, flat colors only) */
+:root {
+  --espresso: #311912;
+  --coffee: #4a281d;
+  --brown: #6b3a25;
+  --gold: #d9a33f;
+  --soft-gold: #f0c568;
+  --cream: #fcf8f3;
+  --sand: #f2e7d9;
+  --border: #e7d7c6;
+  --muted: #806a5e;
+  --ok: #2f7d4f;
+  --danger: #b3412e;
+  --radius: 22px;
+  --font: "IBM Plex Sans Arabic", Tahoma, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--cream);
+  color: var(--espresso);
+  line-height: 1.7;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border: 0; border-radius: 100px; padding: .8rem 1.5rem;
+  font-weight: 700; font-size: 1rem; text-decoration: none; line-height: 1.2;
+  transition: transform .15s ease, background-color .15s ease;
+}
+.btn:active { transform: scale(.97); }
+.btn-gold { background: var(--soft-gold); color: var(--espresso); }
+.btn-gold:hover { background: var(--gold); }
+.btn-dark { background: var(--espresso); color: var(--cream); }
+.btn-dark:hover { background: var(--coffee); }
+.btn-ghost { background: transparent; color: inherit; border: 1.5px solid currentColor; }
+.btn-ok { background: var(--ok); color: #fff; }
+.btn-sm { padding: .5rem 1rem; font-size: .9rem; }
+
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.eyebrow {
+  display: inline-block; font-size: .85rem; font-weight: 500;
+  padding: .3rem .9rem; border-radius: 100px;
+  border: 1px solid currentColor; opacity: .9;
+}
+.muted { color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

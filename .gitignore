@@ -1,0 +1,15 @@
+# Local Netlify folder (local dev database, blobs, site link)
+.netlify
+
+# Dependencies: run `npm install`
+node_modules
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode
+*.log
+
+# Secrets (never commit)
+.env
+.env.*
